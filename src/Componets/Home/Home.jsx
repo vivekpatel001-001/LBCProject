@@ -5,7 +5,7 @@ import Groupsection from '../Pages/Groupsection';
 import Collections from '../Pages/Collections';
 import Featured from '../Pages/Featured';
 import NewArrival from '../Pages/NewArrival';
-import FeaturedPieces from '../Pages/FeaturedPieces';
+// import FeaturedPieces from '../Pages/FeaturedPieces';
 function Home() {
   return (
     <div>
@@ -14,7 +14,7 @@ function Home() {
       <Featured />
       <Collections />
       <NewArrival />
-      <FeaturedPieces />
+      {/* <FeaturedPieces /> */}
     </div>
   )
 }

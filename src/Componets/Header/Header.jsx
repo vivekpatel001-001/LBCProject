@@ -17,90 +17,102 @@ const Header = () => {
     { name: "Home", path: "/" },
     { name: "Shop", path: "/shop" },
     { name: "Collections", path: "/collections" },
-    { name: "Blog", path: "/blog" },
     { name: "About Us", path: "/about-us" },
     { name: "Contact Us", path: "/contact-us" },
   ];
 
   return (
-    <header className="fixed top-0 w-full bg-[#f7f1eb] backdrop-blur-sm z-50 border-b">
-      <div className="container mx-auto px-6 py-4">
-        <div className="flex items-center justify-between">
-          {/* Logo */}
-          <Link to="/" className="text-2xl font-serif font-bold">
-            LBC<span className="text-amber-700">LUXURY</span>
+   <header className="fixed top-0 w-full bg-[#F6F1EB]/90 backdrop-blur-md z-50 border-b border-[#e6ded6]">
+  <div className="container mx-auto px-4 lg:px-8 py-4">
+    <div className="flex items-center justify-between">
+
+      {/* Logo */}
+      <Link
+        to="/"
+        className="text-2xl font-serif font-bold tracking-wide"
+      >
+        LBC<span className="text-amber-700">LUXURY</span>
+      </Link>
+
+      {/* Desktop Nav */}
+      <nav className="hidden lg:flex items-center space-x-8">
+        {navItems.map((item) => (
+          <Link
+            key={item.name}
+            to={item.path}
+            className="relative text-sm uppercase tracking-wider text-gray-700 
+                       after:absolute after:left-0 after:-bottom-1 after:h-[1px] 
+                       after:w-0 after:bg-amber-700 after:transition-all after:duration-300
+                       hover:after:w-full hover:text-amber-700"
+          >
+            {item.name}
           </Link>
+        ))}
+      </nav>
 
-          {/* Desktop Nav */}
-          <nav className="hidden lg:flex space-x-8">
-            {navItems.map((item) => (
-              <Link
-                key={item.name}
-                to={item.path}
-                className="text-gray-700 hover:text-amber-700 text-sm uppercase"
-              >
-                {item.name}
-              </Link>
-            ))}
-          </nav>
+      {/* Icons */}
+      <div className="flex items-center space-x-5">
+        <Link to="/login" className="hover:text-amber-700 transition">
+          <User size={20} />
+        </Link>
 
-          {/* Icons */}
-          <div className="flex items-center space-x-6">
-          
-            <Link to="/login">
-              <User size={20} />
-            </Link>
+        {/* Cart */}
+        <Link to="/cart" className="relative hover:text-amber-700 transition">
+          <ShoppingBag size={20} />
+          {cartCount > 0 && (
+            <span className="absolute -top-2 -right-2 bg-amber-700 text-white 
+                             text-xs w-5 h-5 rounded-full flex items-center justify-center">
+              {cartCount}
+            </span>
+          )}
+        </Link>
 
-            {/* CART ICON */}
-            <Link to="/cart" className="relative">
-              <ShoppingBag size={20} />
-              {cartCount > 0 && (
-                <span className="absolute -top-2 -right-2 bg-amber-700 text-white text-xs w-5 h-5 rounded-full flex items-center justify-center">
-                  {cartCount}
-                </span>
-              )}
-            </Link>
+        {/* Wishlist */}
+        <Link to="/wishlist" className="relative hover:scale-105 transition">
+          <Heart size={20} className="text-rose-600" />
+          {wishlistCount > 0 && (
+            <span className="absolute -top-2 -right-2 bg-rose-600 text-white 
+                             text-xs w-5 h-5 rounded-full flex items-center justify-center">
+              {wishlistCount}
+            </span>
+          )}
+        </Link>
 
-            {/* WISHLIST ICON */}
-            <Link to="/wishlist" className="relative">
-              <Heart size={20} className="text-rose-600" />
-              {wishlistCount > 0 && (
-                <span className="absolute -top-2 -right-2 bg-rose-600 text-white text-xs w-5 h-5 rounded-full flex items-center justify-center">
-                  {wishlistCount}
-                </span>
-              )}
-            </Link>
-
-            {/* Mobile Menu */}
-            <button
-              className="lg:hidden"
-              onClick={() => setIsMenuOpen(!isMenuOpen)}
-            >
-              {isMenuOpen ? <X /> : <Menu />}
-            </button>
-          </div>
-        </div>
+        {/* Mobile Menu Button */}
+        <button
+          className="lg:hidden p-2 rounded-md hover:bg-amber-100 transition"
+          onClick={() => setIsMenuOpen(!isMenuOpen)}
+        >
+          {isMenuOpen ? <X /> : <Menu />}
+        </button>
       </div>
+    </div>
+  </div>
 
-      {/* Mobile Nav (Optional) */}
-      {isMenuOpen && (
-        <nav className="lg:hidden bg-white border-t">
-          <ul className="flex flex-col p-4 space-y-2">
-            {navItems.map((item) => (
-              <li key={item.name}>
-                <Link
-                  to={item.path}
-                  className="text-gray-700 hover:text-amber-700 uppercase"
-                  onClick={() => setIsMenuOpen(false)}
-                >
-                  {item.name}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
-      )}
-    </header>
+  {/* Mobile Menu */}
+  <div
+    className={`lg:hidden overflow-hidden transition-all duration-300 ${
+      isMenuOpen ? "max-h-96" : "max-h-0"
+    }`}
+  >
+    <nav className="bg-white border-t">
+      <ul className="flex flex-col px-6 py-4 space-y-4">
+        {navItems.map((item) => (
+          <li key={item.name}>
+            <Link
+              to={item.path}
+              className="block text-gray-700 uppercase tracking-wide hover:text-amber-700"
+              onClick={() => setIsMenuOpen(false)}
+            >
+              {item.name}
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  </div>
+</header>
+
   );
 };
 

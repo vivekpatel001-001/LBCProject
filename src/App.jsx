@@ -12,7 +12,6 @@ import WislistPage from './Componets/Pages/WishlistPage';
 import CollectionPage from './Componets/Home/CollectionPage';
 import ContactUs from './Componets/Home/Contactus';
 import LoginPage from './Componets/Home/LoginPage';
-import BlogePage from './Componets/Home/BlogPage';
 import AboutUs from './Componets/Home/Aboutus';
 import NotFound from "./Componets/Home/NotFound";
 
@@ -33,7 +32,6 @@ function App() {
               <Route path="/collections" element={<CollectionPage />} />
               <Route path="/contact-us" element={<ContactUs />} />
               <Route path="/login" element={<LoginPage />} />
-              <Route path="/blog" element={<BlogePage />} />
               <Route path="/about-us" element={<AboutUs />} />
                 <Route path="*" element={<NotFound />} />
             </Routes>

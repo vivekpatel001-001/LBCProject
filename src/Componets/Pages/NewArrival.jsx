@@ -15,23 +15,18 @@ const fadeUp = {
 };
 
 const NewArrival = () => {
+  const originalPrice = 999;
+  const discountedPrice = 749;
+  const discountPercent = Math.round(
+    ((originalPrice - discountedPrice) / originalPrice) * 100
+  );
+
   return (
     <section className="bg-gray-900 py-24 overflow-hidden">
       <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-16 px-6 lg:grid-cols-2">
 
         {/* CONTENT */}
         <div>
-          <motion.p
-            variants={fadeUp}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            custom={0}
-            className="mb-3 text-xs font-semibold uppercase tracking-[0.25em] text-white "
-          >
-            New Arrival
-          </motion.p>
-
           <motion.h2
             variants={fadeUp}
             initial="hidden"
@@ -40,7 +35,8 @@ const NewArrival = () => {
             custom={1}
             className="font-serif text-4xl font-semibold text-orange-400"
           >
-✨ Emerald Handcrafted Fringe Potli Bag          </motion.h2>
+            ✨ Emerald Handcrafted Fringe Potli Bag
+          </motion.h2>
 
           <motion.p
             variants={fadeUp}
@@ -50,43 +46,34 @@ const NewArrival = () => {
             custom={2}
             className="mt-5 max-w-lg text-sm leading-relaxed text-white"
           >
-            Elegant green handcrafted potli bag with rich bead fringes and premium detailing, perfect for weddings, festive occasions, and ethnic outfits.
+            Elegant green handcrafted potli bag with rich bead fringes and
+            premium detailing, perfect for weddings, festive occasions, and
+            ethnic outfits.
           </motion.p>
 
-          <motion.p
-            variants={fadeUp}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            custom={3}
-            className="mt-6 font-serif text-lg text-white font-bold ]"
-          >
-            ₹4,100
-          </motion.p>
-
+          {/* PRICE SECTION */}
           <motion.div
             variants={fadeUp}
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true }}
-            custom={4}
-            className="mt-8 flex gap-4"
+            custom={3}
+            className="mt-6 flex items-center gap-4"
           >
-            <motion.button
-              whileHover={{ scale: 1.08 }}
-              whileTap={{ scale: 0.95 }}
-              className="flex items-center gap-2 rounded-md bg-[#8c1d2c] px-6 py-3 text-sm font-medium text-white hover:bg-[#741824]"
-            >
-              View Details <ArrowRight size={16} />
-            </motion.button>
+            {/* Discounted Price */}
+            <span className="font-serif text-2xl text-white font-bold">
+              ₹ {discountedPrice}
+            </span>
 
-            <motion.button
-              whileHover={{ scale: 1.08 }}
-              whileTap={{ scale: 0.95 }}
-              className="rounded-md border border-[#e6ddd3] px-6 py-3 text-sm font-medium text-white hover:bg-[#f3eee9] hover:text-black"
-            >
-              Browse All
-            </motion.button>
+            {/* Original Price */}
+            <span className="text-sm text-gray-400 line-through">
+              ₹ {originalPrice}
+            </span>
+
+            {/* Discount Badge */}
+            <span className="rounded-full bg-orange-500/20 px-3 py-1 text-xs font-semibold text-orange-400">
+              {discountPercent}% OFF
+            </span>
           </motion.div>
         </div>
 
@@ -97,11 +84,16 @@ const NewArrival = () => {
           transition={{ duration: 1 }}
           viewport={{ once: true }}
           whileHover={{ scale: 1.03 }}
-          className="overflow-hidden rounded-3xl"
+          className="relative overflow-hidden rounded-3xl"
         >
+          {/* SALE BADGE */}
+          <span className="absolute left-4 top-4 z-10 rounded-full bg-orange-500 px-4 py-1 text-xs font-bold text-white shadow-lg">
+            Limited Offer
+          </span>
+
           <img
-            src="https://image2url.com/r2/default/images/1768885003823-e30fe29a-1c3f-4f16-b792-e0ee07cd91d4.jpg"
-            alt="Blue Crochet Potli"
+            src="https://image2url.com/r2/default/images/1768743273913-4a33dba5-1f41-489e-a0f7-03421217d65e.jpg"
+            alt="Emerald Potli Bag"
             className="h-full w-full object-cover"
           />
         </motion.div>

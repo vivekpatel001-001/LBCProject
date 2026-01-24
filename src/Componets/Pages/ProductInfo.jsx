@@ -9,7 +9,7 @@ const ProductDetails = () => {
   const { addToCart } = useCart();
   const { addToWishlist, removeFromWishlist, isInWishlist } = useWishlist();
 
-  const { id } = useParams(); 
+  const { id } = useParams();
   const product = productslist.find((item) => item.id === Number(id));
 
   const [qty, setQty] = useState(1);
@@ -17,7 +17,8 @@ const ProductDetails = () => {
 
   useEffect(() => {
     if (product) {
-      const storedViews = JSON.parse(localStorage.getItem("productViews")) || {};
+      const storedViews =
+        JSON.parse(localStorage.getItem("productViews")) || {};
       const currentViews = storedViews[product.id] || 0;
       setViews(currentViews + 1);
       storedViews[product.id] = currentViews + 1;
@@ -33,6 +34,13 @@ const ProductDetails = () => {
     );
   }
 
+  /* 🔥 DISCOUNT LOGIC */
+  const originalPrice = product.originalPrice || product.price + 250;
+  const discountedPrice = product.price;
+  const discountPercent = Math.round(
+    ((originalPrice - discountedPrice) / originalPrice) * 100
+  );
+
   const handleWishlist = () => {
     if (isInWishlist(product.id)) {
       removeFromWishlist(product.id);
@@ -43,155 +51,124 @@ const ProductDetails = () => {
 
   return (
     <div className="container mx-auto px-4 sm:px-6 py-8 md:py-16">
-      {/* Back Button */}
+
+      {/* BACK */}
       <Link
         to="/shop"
-        className="text-sm text-gray-500 mb-4 md:mb-6 inline-block hover:underline"
+        className="text-sm text-gray-500 mb-6 inline-block hover:underline"
       >
         ← Back to Shop
       </Link>
 
-      {/* Product Info */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 md:gap-16">
-        {/* Image Section */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 md:gap-16">
+
+        {/* IMAGE */}
         <div className="relative">
           <span className="absolute top-4 left-4 bg-rose-700 text-white text-xs px-3 py-1 rounded-full z-10">
-            New Arrival
+            {discountPercent}% OFF
           </span>
+
           <button
             onClick={handleWishlist}
-            className="absolute top-4 right-4 text-xl md:text-2xl text-rose-600 z-10 bg-white/80 backdrop-blur-sm rounded-full p-2"
-            aria-label={isInWishlist(product.id) ? "Remove from wishlist" : "Add to wishlist"}
+            className="absolute top-4 right-4 text-xl text-rose-600 z-10 bg-white/80 rounded-full p-2"
           >
             {isInWishlist(product.id) ? <HeartFill /> : <Heart />}
           </button>
+
           <img
             src={product.img}
             alt={product.title}
-    className="w-full h-full object-contain transition-transform duration-700 group-hover:scale-105"
+            className="w-full object-contain"
           />
         </div>
 
-        {/* Content Section */}
-        <div className="pt-4 md:pt-0">
-          <p className="uppercase text-xs tracking-widest text-gray-400">Wedding</p>
+        {/* CONTENT */}
+        <div>
+          <p className="uppercase text-xs tracking-widest text-gray-400">
+            Wedding Collection
+          </p>
 
-          <h1 className="text-2xl md:text-3xl font-serif mt-1 md:mt-2 mb-2 md:mb-3 text-gray-900">
+          <h1 className="text-2xl md:text-3xl font-serif mt-2 text-gray-900">
             {product.title}
           </h1>
 
-          {product.rating && (
-            <div className="flex flex-wrap items-center gap-2 mb-3 md:mb-4">
-              <p className="text-sm text-gray-500">
-                ⭐ {product.rating} (142 reviews)
-              </p>
-              <span className="hidden md:inline text-gray-300">•</span>
-              <p className="text-sm text-gray-500">
-                👀 {views} {views === 1 ? "view" : "views"}
-              </p>
-            </div>
-          )}
-
-          <p className="text-xl md:text-2xl font-semibold text-gray-900 mb-4 md:mb-6">
-            {product.price}
-          </p>
-
-          <p className="text-gray-600 leading-relaxed text-sm md:text-base mb-6 md:mb-8">
-            {product.desc || "Exquisite handcrafted potli bag designed for weddings and special occasions."}
-          </p>
-
-          {/* Quantity Selector */}
-          <div className="flex flex-col sm:flex-row sm:items-center gap-4 mb-6">
-            <div className="flex items-center gap-4">
-              <span className="text-sm font-medium text-gray-700">Quantity</span>
-              <div className="flex items-center border border-gray-300 rounded-lg">
-                <button
-                  className="px-3 py-2 hover:bg-gray-100 transition"
-                  onClick={() => qty > 1 && setQty(qty - 1)}
-                  aria-label="Decrease quantity"
-                >
-                  −
-                </button>
-                <span className="px-4 py-2 min-w-[40px] text-center">{qty}</span>
-                <button
-                  className="px-3 py-2 hover:bg-gray-100 transition"
-                  onClick={() => setQty(qty + 1)}
-                  aria-label="Increase quantity"
-                >
-                  +
-                </button>
-              </div>
-            </div>
-            <span className="text-green-600 text-sm font-medium">✔ In Stock</span>
+          <div className="flex items-center gap-4 mt-2 text-sm text-gray-500">
+            <span>⭐ {product.rating || 4.5}</span>
+            <span>👀 {views} views</span>
           </div>
 
-          {/* Action Buttons */}
-          <div className="flex flex-col sm:flex-row gap-3 mb-8">
+          {/* 💰 PRICE SECTION */}
+          <div className="mt-6">
+            <div className="flex items-center gap-3">
+              <span className="text-3xl font-bold text-gray-900">
+                ₹ {discountedPrice}
+              </span>
+
+              <span className="text-lg text-gray-400 line-through">
+                ₹ {originalPrice}
+              </span>
+
+              <span className="bg-green-100 text-green-700 text-xs font-semibold px-3 py-1 rounded-full">
+                {discountPercent}% OFF
+              </span>
+            </div>
+
+            <p className="text-xs text-green-600 mt-1">
+              Inclusive of all taxes
+            </p>
+          </div>
+
+          <p className="mt-6 text-gray-600 leading-relaxed">
+            {product.desc ||
+              "Exquisite handcrafted potli bag perfect for weddings and festive occasions."}
+          </p>
+
+          {/* QUANTITY */}
+          <div className="flex items-center gap-6 mt-6">
+            <span className="text-sm font-medium">Quantity</span>
+
+            <div className="flex items-center border rounded-lg">
+              <button
+                className="px-3 py-2"
+                onClick={() => qty > 1 && setQty(qty - 1)}
+              >
+                −
+              </button>
+              <span className="px-4">{qty}</span>
+              <button
+                className="px-3 py-2"
+                onClick={() => setQty(qty + 1)}
+              >
+                +
+              </button>
+            </div>
+
+            <span className="text-green-600 text-sm">✔ In Stock</span>
+          </div>
+
+          {/* ACTION BUTTONS */}
+          <div className="flex flex-col sm:flex-row gap-4 mt-8">
             <button
               onClick={() => addToCart(product, qty)}
-              className="bg-rose-700 text-white px-6 py-3 rounded-lg hover:bg-rose-800 transition text-sm md:text-base font-medium"
+              className="bg-rose-700 text-white px-6 py-3 rounded-lg hover:bg-rose-800 transition"
             >
               Add to Cart
             </button>
+
             <Link
               to="/cart"
-              className="border border-gray-300 px-6 py-3 rounded-lg hover:bg-gray-50 transition text-sm md:text-base font-medium text-center"
+              className="border px-6 py-3 rounded-lg text-center hover:bg-gray-50"
             >
               View Cart
             </Link>
           </div>
 
-          {/* Features */}
-          <ul className="space-y-3 text-sm text-gray-600">
-            <li className="flex items-center gap-2">
-              <span>🚚</span>
-              <span>Free shipping on orders above ₹3,000</span>
-            </li>
-            <li className="flex items-center gap-2">
-              <span>👜</span>
-              <span>Authentic handcrafted product</span>
-            </li>
-            <li className="flex items-center gap-2">
-              <span>↩️</span>
-              <span>7-day easy returns</span>
-            </li>
+          {/* FEATURES */}
+          <ul className="mt-8 space-y-3 text-sm text-gray-600">
+            <li>🚚 Free shipping above ₹3,000</li>
+            <li>👜 100% Handcrafted</li>
+            <li>↩️ 7-day easy return</li>
           </ul>
-        </div>
-      </div>
-
-      {/* Related Products */}
-      <div className="mt-12 md:mt-24">
-        <h2 className="text-xl md:text-2xl font-serif text-center mb-8 md:mb-12 text-gray-900">
-          Related <span className="text-amber-700">Products</span>
-        </h2>
-
-        <div className="grid grid-cols-1 xs:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6 lg:gap-8">
-          {productslist
-            .filter((item) => item.id !== product.id)
-            .slice(0, 4)
-            .map((item) => (
-              <Link
-                to={`/shop/${item.id}`}
-                key={item.id}
-                className="group bg-white rounded-lg md:rounded-xl overflow-hidden shadow hover:shadow-xl transition"
-              >
-                <div className="relative overflow-hidden aspect-square">
-                  <img
-                    src={item.img}
-                    alt={item.title}
-                    className="h-full w-full object-cover group-hover:scale-110 transition-transform duration-500"
-                  />
-                </div>
-                <div className="p-3 md:p-4">
-                  <h4 className="text-xs md:text-sm font-medium truncate text-gray-900">
-                    {item.title}
-                  </h4>
-                  <p className="text-amber-700 font-semibold mt-1 text-sm md:text-base">
-                    {item.price}
-                  </p>
-                </div>
-              </Link>
-            ))}
         </div>
       </div>
     </div>
