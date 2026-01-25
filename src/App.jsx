@@ -14,7 +14,7 @@ import ContactUs from './Componets/Home/Contactus';
 import LoginPage from './Componets/Home/LoginPage';
 import AboutUs from './Componets/Home/Aboutus';
 import NotFound from "./Componets/Home/NotFound";
-
+import WhatsAppChat from './Componets/Home/Whatshopp';
 function App() {
   return (
     <>
@@ -33,9 +33,13 @@ function App() {
               <Route path="/contact-us" element={<ContactUs />} />
               <Route path="/login" element={<LoginPage />} />
               <Route path="/about-us" element={<AboutUs />} />
-                <Route path="*" element={<NotFound />} />
-            </Routes>
+              <Route path="*" element={<NotFound />} />
 
+
+
+            </Routes>
+            {/* ✅ WhatsApp Floating Button – ALL PAGES */}
+            <WhatsAppChat />
             <Footer />
           </Router>
         </WishlistProvider>

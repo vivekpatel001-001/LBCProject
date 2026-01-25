@@ -47,7 +47,7 @@ const Footer = () => {
           <div>
             <h4 className="font-medium mb-4">Customer Care</h4>
             <ul className="space-y-2 text-sm text-gray-600">
-              <li className="hover:text-black cursor-pointer">Shipping & Returns</li>
+              <li className="hover:text-black cursor-pointer">Shipping</li>
               <li className="hover:text-black cursor-pointer">Product Care</li>
               <li className="hover:text-black cursor-pointer">FAQs</li>
               <li className="hover:text-black cursor-pointer"> <Link to="/contact-us">Contact Us</Link></li>
@@ -62,6 +62,8 @@ const Footer = () => {
                 <Mail size={16} /> luxurybatwa4@gmail.com
               </li>
               <li className="flex items-center gap-2">
+                <Phone size={16} /> +91 8866704224
+              </li>  <li className="flex items-center gap-2">
                 <Phone size={16} /> +91 8487987158
               </li>
               <li className="flex items-start gap-2">
